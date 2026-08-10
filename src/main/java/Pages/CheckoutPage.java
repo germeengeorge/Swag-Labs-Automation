@@ -1,5 +1,6 @@
 package Pages;
 
+import Bots.ActionBots;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -12,6 +13,7 @@ import java.util.List;
 
 public class CheckoutPage {
     WebDriver driver;
+    private ActionBots actionBots;
     private final By Checkoutbtn=By.id("checkout");
     private final By firstName=By.id("first-name");
     private final By lastName=By.id("last-name");
@@ -35,29 +37,30 @@ public class CheckoutPage {
 
     public CheckoutPage(WebDriver driver) {
         this.driver = driver;
+        actionBots=new ActionBots(driver);
     }
 
     public CheckoutPage FillCheckoutInfo(String fName, String lName, String postal){
-        driver.findElement(firstName).sendKeys(fName);
-        driver.findElement(lastName).sendKeys(lName);
-        driver.findElement(postalCode).sendKeys(postal);
-        driver.findElement(continueBtn).click();
+       actionBots.type(firstName,fName);
+        actionBots.type(lastName,lName);
+        actionBots.type(postalCode,postal);
+        actionBots.click(continueBtn);
         return this;
     }
     public CheckoutPage enterTxtInPostalCode(String postal){
-        driver.findElement(postalCode).sendKeys(postal);
-        String actualValue = driver.findElement(postalCode).getAttribute("value");
+        actionBots.type(postalCode,postal);
+        String actualValue = actionBots.findElement(postalCode).getAttribute("value");
         Assert.assertTrue(actualValue.matches("\\d"));
         return this;
     }
 
     public void IsErrorMessageDisplayed(String error){
-        Assert.assertTrue(driver.findElement(errorMsg).getText().contains(error));
+        Assert.assertTrue(actionBots.findElement(errorMsg).getText().contains(error));
     }
 
     public void CancelCheckout(){
-        driver.findElement(cancelBtn).click();
-        Assert.assertTrue(driver.findElement(Checkoutbtn).isDisplayed());
+       actionBots.click(cancelBtn);
+        Assert.assertTrue(actionBots.findElement(Checkoutbtn).isDisplayed());
     }
 
 
@@ -82,23 +85,23 @@ public class CheckoutPage {
     }
 
     public CheckoutPage FinishCheckout(){
-        driver.findElement(finishBtn).click();
-        new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.visibilityOfElementLocated(imgOrderConfirmed));
-        Assert.assertTrue(driver.findElement(imgOrderConfirmed).isDisplayed());
-        Assert.assertTrue(driver.findElement(txtOrderConfirmed).getText().contains("Your order has been dispatched"));
+        actionBots.click(finishBtn);
+//        new WebDriverWait(driver, Duration.ofSeconds(10))
+//                .until(ExpectedConditions.visibilityOfElementLocated(imgOrderConfirmed));
+        Assert.assertTrue(actionBots.findElement(imgOrderConfirmed).isDisplayed());
+        Assert.assertTrue(actionBots.findElement(txtOrderConfirmed).getText().contains("Your order has been dispatched"));
         return this;
     }
 
     public void BackToHome(){
-        driver.findElement(BackHomeBtn).click();
+        actionBots.click(BackHomeBtn);
         Assert.assertTrue(driver.findElement(cartIcon).isDisplayed());
         Assert.assertTrue(driver.findElements(cartBadge).isEmpty());
     }
 
     public CheckoutPage compareProductCount(){
       int productsNumber=driver.findElements(products).size();
-      String countOnBadge=driver.findElement(cartBadge).getText();
+      String countOnBadge=actionBots.getText(cartBadge);
       int badgeNum=Integer.parseInt(countOnBadge);
         Assert.assertEquals(productsNumber,badgeNum);
         return this;

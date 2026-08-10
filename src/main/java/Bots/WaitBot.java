@@ -20,7 +20,7 @@ public class WaitBot {
     public FluentWait<WebDriver> fluentWait() {
        return new FluentWait<>(driver)
                .withTimeout(Duration.ofSeconds(10))
-               .pollingEvery(Duration.ofMillis(100))
+               .pollingEvery(Duration.ofMillis(200))
                .ignoreAll(exceptionsToIgnore());
     }
 

@@ -4,6 +4,9 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+
+import java.util.List;
 
 public class ActionBots {
     private WebDriver driver;
@@ -47,20 +50,25 @@ public class ActionBots {
                 }
         );
     }
-    public void getText(By locator){
-        waitBot.fluentWait().until(d->
+    public String getText(By locator) {
+        return waitBot.fluentWait().until(d ->
                 {
                     try {
-                        WebElement element = driver.findElement(locator);
-                        new Actions(driver).scrollToElement(element);
-                        String text = element.getText();
-                        return !text.isEmpty()?text:null;
-                    }
-                    catch (Exception e) {
+                        WebElement element = d.findElement(locator);
+                        new Actions(d).scrollToElement(element);
+                        String msg = element.getText();
+                        return !msg.isEmpty() ? msg : null;
+                    } catch (Exception e) {
                         return null;
                     }
                 }
         );
+    }
+    public WebElement findElement(By locator) {
+        return waitBot.fluentWait().until(ExpectedConditions.visibilityOfElementLocated(locator));
+    }
+    public List<WebElement> findElements(By locator) {
+        return waitBot.fluentWait().until(ExpectedConditions.visibilityOfAllElementsLocatedBy(locator));
     }
 
 }

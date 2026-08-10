@@ -1,5 +1,6 @@
 package Pages;
 
+import Bots.ActionBots;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -14,6 +15,7 @@ import java.util.List;
 
 public class HomePage {
     WebDriver driver;
+    private ActionBots actionBots;
 
     private final By addToCartBtns = By.xpath("//div[.='Sauce Labs Backpack'] //following::button");
     private final By cartBadge = By.className("shopping_cart_badge");
@@ -29,6 +31,7 @@ public class HomePage {
 
     public HomePage(WebDriver driver) {
         this.driver = driver;
+        actionBots = new ActionBots(driver);
     }
 
 //    public Pages.HomePage AddToCart() {
@@ -36,14 +39,14 @@ public class HomePage {
 //        return this;
 //    }
     public HomePage AddAllProducts() {
-        List<WebElement> buttons = driver.findElements(addToCartBtns);
+        List<WebElement> buttons = actionBots.findElements(addToCartBtns);
         for (WebElement btn : buttons) {
             btn.click();
         }
         return this;
     }
     public HomePage AddNToCart(int count) {
-        List<WebElement> buttons = driver.findElements(addToCartBtns);
+        List<WebElement> buttons = actionBots.findElements(addToCartBtns);
         for (int i = 0; i < count; i++)
             buttons.get(i).click();
         return this;
@@ -55,23 +58,21 @@ public class HomePage {
 //    }
 
     public CartPage GoToCart() {
-        driver.findElement(cartIcon).click();
+        actionBots.click(cartIcon);
         return new CartPage(driver);
     }
 
     public void IsFilterIconDisplayed() {
-        Assert.assertTrue(driver.findElement(filterIcon).isDisplayed());
+        Assert.assertTrue(actionBots.findElement(filterIcon).isDisplayed());
     }
 
     public void CheckCount(int num) {
-        Assert.assertEquals(driver.findElements(inventoryItems).size(), num);
+        Assert.assertEquals(actionBots.findElements(inventoryItems).size(), num);
     }
 
 
     public void CheckImagesAreVisible(int num) {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
-        wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(images));
-        List<WebElement> imgs = driver.findElements(images);
+        List<WebElement> imgs = actionBots.findElements(images);
         Assert.assertEquals(imgs.size(), num);
         for (WebElement img : imgs) {
             Assert.assertTrue(img.isDisplayed(),"img");
@@ -79,30 +80,25 @@ public class HomePage {
     }
 
     public void goToProductDetailsPage() {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        int count = driver.findElements(products).size();
+        int count = actionBots.findElements(products).size();
         for (int i = 0; i < count; i++) {
-            List<WebElement> items = driver.findElements(products);
+            List<WebElement> items = actionBots.findElements(products);
             items.get(i).click();
-            wait.until(ExpectedConditions.visibilityOfElementLocated(backToProductsBtn));
-            Assert.assertTrue(driver.findElement(backToProductsBtn).isDisplayed());
+            Assert.assertTrue(actionBots.findElement(backToProductsBtn).isDisplayed());
             driver.navigate().back();
-            wait.until(ExpectedConditions.visibilityOfElementLocated(products));
         }
     }
 
     public void AddToCartFromPDP() {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        driver.findElements(products).getFirst().click();
-        wait.until(ExpectedConditions.visibilityOfElementLocated(backToProductsBtn));
-        driver.findElement(addToCartBtns).click();
-        Assert.assertEquals(driver.findElement((addToCartBtns)).getText(), "Remove");
-        Assert.assertTrue(driver.findElement(cartBadge).isDisplayed());
+        actionBots.findElements(products).getFirst().click();
+        actionBots.findElement(addToCartBtns).click();
+        Assert.assertEquals(actionBots.findElement((addToCartBtns)).getText(), "Remove");
+        Assert.assertTrue(actionBots.findElement(cartBadge).isDisplayed());
     }
 
     public HomePage CompareCartCount() {
-        int selectedItems = driver.findElements(RemoveBtns).size();
-        String cartCountText = driver.findElement(cartBadge).getText();
+        int selectedItems = actionBots.findElements(RemoveBtns).size();
+        String cartCountText = actionBots.findElement(cartBadge).getText();
         int cartCount = Integer.parseInt(cartCountText);
         Assert.assertEquals(cartCount, selectedItems);
         return this;
@@ -110,7 +106,7 @@ public class HomePage {
 
 
     public void RemoveAllProducts() {
-        List<WebElement> removeButtons = driver.findElements(RemoveBtns);
+        List<WebElement> removeButtons = actionBots.findElements(RemoveBtns);
         for (WebElement btn : removeButtons) {
             btn.click();
         }
@@ -118,9 +114,9 @@ public class HomePage {
     }
 
     public HomePage FilterByNameAsc(){
-        new Select(driver.findElement(filterIcon)).selectByVisibleText("Name (A to Z)");
+        new Select(actionBots.findElement(filterIcon)).selectByVisibleText("Name (A to Z)");
         List<String> ActualList = new ArrayList<>();
-        for (WebElement product : driver.findElements(products)) {
+        for (WebElement product : actionBots.findElements(products)) {
             ActualList.add(product.getText());
         }
         List<String> ExpectedList = new ArrayList<>(ActualList);
@@ -130,9 +126,9 @@ public class HomePage {
     }
 
     public HomePage FilterByNameDesc(){
-        new Select(driver.findElement(filterIcon)).selectByVisibleText("Name (Z to A)");
+        new Select(actionBots.findElement(filterIcon)).selectByVisibleText("Name (Z to A)");
         List<String> ActualList = new ArrayList<>();
-        for (WebElement product : driver.findElements(products)) {
+        for (WebElement product : actionBots.findElements(products)) {
             ActualList.add(product.getText());
         }
         List<String> ExpectedList = new ArrayList<>(ActualList);
@@ -142,9 +138,9 @@ public class HomePage {
     }
 
     public HomePage FilterBypriceLow(){
-        new Select(driver.findElement(filterIcon)).selectByVisibleText("Price (low to high)");
+        new Select(actionBots.findElement(filterIcon)).selectByVisibleText("Price (low to high)");
         List<Double> ActualList = new ArrayList<>();
-        for (WebElement product : driver.findElements(products)) {
+        for (WebElement product : actionBots.findElements(products)) {
             ActualList.add(Double.parseDouble(product.findElement(prices).getText().replace("$", "")));
         }
         List<Double> ExpectedList = new ArrayList<>(ActualList);
@@ -154,9 +150,9 @@ public class HomePage {
     }
 
     public HomePage FilterBypriceLHigh(){
-        new Select(driver.findElement(filterIcon)).selectByVisibleText("Price (high to low)");
+        new Select(actionBots.findElement(filterIcon)).selectByVisibleText("Price (high to low)");
         List<Double> ActualList = new ArrayList<>();
-        for (WebElement product : driver.findElements(products)) {
+        for (WebElement product : actionBots.findElements(products)) {
             ActualList.add(Double.parseDouble(product.findElement(prices).getText().replace("$", "")));
         }
         List<Double> ExpectedList = new ArrayList<>(ActualList);
@@ -166,7 +162,7 @@ public class HomePage {
     }
 
     public void IsCartCursorPointer(){
-        String cursorStyle = driver.findElement(cartIcon).getCssValue("cursor");
+        String cursorStyle = actionBots.findElement(cartIcon).getCssValue("cursor");
         Assert.assertEquals(cursorStyle, "pointer");
     }
 
