@@ -4,7 +4,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.Wait;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
@@ -48,7 +47,7 @@ public class CheckoutPage {
     public CheckoutPage enterTxtInPostalCode(String postal){
         driver.findElement(postalCode).sendKeys(postal);
         String actualValue = driver.findElement(postalCode).getAttribute("value");
-        Assert.assertTrue(actualValue.matches("\\d*"));
+        Assert.assertTrue(actualValue.matches("\\d"));
         return this;
     }
 
@@ -114,9 +113,7 @@ public class CheckoutPage {
         return this;
     }
 
-    public void IsCheckoutBynDisabled(){
-        Assert.assertFalse(driver.findElement(Checkoutbtn).isEnabled());
-    }
+
 
 
 }

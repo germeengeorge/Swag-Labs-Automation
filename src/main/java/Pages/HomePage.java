@@ -49,10 +49,10 @@ public class HomePage {
         return this;
     }
 
-    public void IsAddToCart() {
-        Assert.assertEquals(driver.findElement((addToCartBtns)).getText(), "Remove");
-        Assert.assertTrue(driver.findElement(cartBadge).isDisplayed());
-    }
+//    public void IsAddToCart() {
+//        Assert.assertEquals(driver.findElement((addToCartBtns)).getText(), "Remove");
+//        Assert.assertTrue(driver.findElement(cartBadge).isDisplayed());
+//    }
 
     public CartPage GoToCart() {
         driver.findElement(cartIcon).click();

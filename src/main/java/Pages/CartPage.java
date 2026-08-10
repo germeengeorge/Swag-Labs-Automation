@@ -66,7 +66,7 @@ public class CartPage {
     }
 
     public void CheckoutBtnWhenCartIsEmpty(){
-        Assert.assertFalse(driver.findElement(Checkoutbtn).isDisplayed());
+        Assert.assertFalse(driver.findElement(Checkoutbtn).isEnabled());
     }
 
     public void ProductsAreVisible(){
