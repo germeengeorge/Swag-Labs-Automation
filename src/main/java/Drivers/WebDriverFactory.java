@@ -3,20 +3,20 @@ package Drivers;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ThreadGuard;
 
+import java.util.Locale;
+
 public class WebDriverFactory {
 
     private static ThreadLocal<WebDriver> threadLocal = new ThreadLocal<>();
 
 
-    private static AbstractDriver getDriver(String browser) {
-        return switch (browser) {
-            case "chrome" -> new ChromeFactory();
-            case "edge" -> new EdgeFactory();
-            default -> throw new IllegalArgumentException("browser not supported");
-        };
+    private static WebDriver getDriver(String browser) {
+       Browser browserType = Browser.valueOf(browser.toUpperCase());
+       AbstractDriver abstractDriver=browserType.getDriverFactory();
+       return abstractDriver.initDriver();
     }
     public static WebDriver createDriver(String browser) {
-        WebDriver driver = ThreadGuard.protect(getDriver(browser).initDriver());
+        WebDriver driver = ThreadGuard.protect(getDriver(browser));
        threadLocal.set(driver);
         return threadLocal.get();
     }
