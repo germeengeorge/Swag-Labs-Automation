@@ -1,5 +1,6 @@
 package Drivers;
 
+import Utils.DataReader.PropertyReader;
 import org.openqa.selenium.PageLoadStrategy;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.edge.EdgeDriver;
@@ -19,11 +20,14 @@ public class FirefoxFactory extends AbstractDriver {
         options.addArguments("--start-maximized");
         options.setAcceptInsecureCerts(true);
         options.setPageLoadStrategy(PageLoadStrategy.EAGER);
+        if (PropertyReader.getProperty("ExecutionType").equalsIgnoreCase("LocalHeadless")) {
+            options.addArguments("--headless");
+        }
         return options;
     }
 
     @Override
-    public WebDriver initDriver() {
+    public WebDriver createDriver() {
         return new FirefoxDriver(setOptions());
     }
 }

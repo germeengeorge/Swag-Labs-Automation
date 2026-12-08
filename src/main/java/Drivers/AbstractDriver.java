@@ -3,5 +3,5 @@ package Drivers;
 import org.openqa.selenium.WebDriver;
 
 public abstract class AbstractDriver {
-    public abstract WebDriver initDriver();
+    public abstract WebDriver createDriver();
 }
