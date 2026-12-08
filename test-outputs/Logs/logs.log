@@ -1,0 +1,190 @@
+[DEBUG] - [08-12-2026 14:52:09] [main] [org.testng.TestNG] - suiteXmlPath: "C:\Users\germe\AppData\Local\JetBrains\IdeaIC2025.2\temp-testng-customsuite.xml"
+[INFO] - [08-12-2026 14:52:11] [main] [org.testng.internal.Utils] - [TestNG] Running:
+  C:\Users\germe\AppData\Local\JetBrains\IdeaIC2025.2\temp-testng-customsuite.xml
+
+[DEBUG] - [08-12-2026 14:52:15] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['username']
+[DEBUG] - [08-12-2026 14:52:15] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['password']
+[INFO] - [08-12-2026 14:52:16] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: user-name
+[INFO] - [08-12-2026 14:52:16] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: password
+[INFO] - [08-12-2026 14:52:16] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: login-button
+[INFO] - [08-12-2026 14:52:17] [main] [Utils.Actions.ElementActions] - Clicked on element: By.className: shopping_cart_link
+[INFO] - [08-12-2026 14:52:17] [main] [Utils.Actions.ElementActions] - Clicked on element: By.xpath: //button[.='Remove']
+[DEBUG] - [08-12-2026 14:52:19] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['username']
+[DEBUG] - [08-12-2026 14:52:19] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['password']
+[INFO] - [08-12-2026 14:52:20] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: user-name
+[INFO] - [08-12-2026 14:52:20] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: password
+[INFO] - [08-12-2026 14:52:20] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: login-button
+[INFO] - [08-12-2026 14:52:21] [main] [Utils.Actions.ElementActions] - Clicked on element: By.className: shopping_cart_link
+[INFO] - [08-12-2026 14:52:21] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: checkout
+[DEBUG] - [08-12-2026 14:52:23] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['username']
+[DEBUG] - [08-12-2026 14:52:23] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['password']
+[INFO] - [08-12-2026 14:52:23] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: user-name
+[INFO] - [08-12-2026 14:52:24] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: password
+[INFO] - [08-12-2026 14:52:24] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: login-button
+[INFO] - [08-12-2026 14:52:24] [main] [Utils.Actions.ElementActions] - Clicked on element: By.className: shopping_cart_link
+[INFO] - [08-12-2026 14:52:24] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: continue-shopping
+[DEBUG] - [08-12-2026 14:52:27] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['username']
+[DEBUG] - [08-12-2026 14:52:27] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['password']
+[INFO] - [08-12-2026 14:52:27] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: user-name
+[INFO] - [08-12-2026 14:52:27] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: password
+[INFO] - [08-12-2026 14:52:27] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: login-button
+[INFO] - [08-12-2026 14:52:28] [main] [Utils.Actions.ElementActions] - Clicked on element: By.className: shopping_cart_link
+[INFO] - [08-12-2026 14:52:28] [main] [Utils.Actions.ElementActions] - Clicked on element: By.xpath: //button[.='Remove']
+[DEBUG] - [08-12-2026 14:52:31] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['username']
+[DEBUG] - [08-12-2026 14:52:31] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['password']
+[INFO] - [08-12-2026 14:52:31] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: user-name
+[INFO] - [08-12-2026 14:52:31] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: password
+[INFO] - [08-12-2026 14:52:31] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: login-button
+[INFO] - [08-12-2026 14:52:32] [main] [Utils.Actions.ElementActions] - Clicked on element: By.className: shopping_cart_link
+[DEBUG] - [08-12-2026 14:52:34] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['username']
+[DEBUG] - [08-12-2026 14:52:34] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['password']
+[INFO] - [08-12-2026 14:52:35] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: user-name
+[INFO] - [08-12-2026 14:52:35] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: password
+[INFO] - [08-12-2026 14:52:35] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: login-button
+[INFO] - [08-12-2026 14:52:35] [main] [Utils.Actions.ElementActions] - Clicked on element: By.className: shopping_cart_link
+[DEBUG] - [08-12-2026 14:52:38] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['username']
+[DEBUG] - [08-12-2026 14:52:38] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['password']
+[INFO] - [08-12-2026 14:52:38] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: user-name
+[INFO] - [08-12-2026 14:52:39] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: password
+[INFO] - [08-12-2026 14:52:39] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: login-button
+[INFO] - [08-12-2026 14:52:39] [main] [Utils.Actions.ElementActions] - Clicked on element: By.className: shopping_cart_link
+[INFO] - [08-12-2026 14:52:39] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: continue-shopping
+[INFO] - [08-12-2026 14:52:39] [main] [Utils.Actions.ElementActions] - Clicked on element: By.className: shopping_cart_link
+[DEBUG] - [08-12-2026 14:52:43] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['username']
+[DEBUG] - [08-12-2026 14:52:43] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['password']
+[INFO] - [08-12-2026 14:52:44] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: user-name
+[INFO] - [08-12-2026 14:52:44] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: password
+[INFO] - [08-12-2026 14:52:44] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: login-button
+[INFO] - [08-12-2026 14:52:44] [main] [Utils.Actions.ElementActions] - Clicked on element: By.className: shopping_cart_link
+[DEBUG] - [08-12-2026 14:52:48] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['username']
+[DEBUG] - [08-12-2026 14:52:48] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['password']
+[INFO] - [08-12-2026 14:52:48] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: user-name
+[INFO] - [08-12-2026 14:52:48] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: password
+[INFO] - [08-12-2026 14:52:48] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: login-button
+[INFO] - [08-12-2026 14:52:49] [main] [Utils.Actions.ElementActions] - Clicked on element: By.className: shopping_cart_link
+[INFO] - [08-12-2026 14:52:49] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: checkout
+[INFO] - [08-12-2026 14:52:49] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: cancel
+[DEBUG] - [08-12-2026 14:52:52] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['username']
+[DEBUG] - [08-12-2026 14:52:52] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['password']
+[INFO] - [08-12-2026 14:52:53] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: user-name
+[INFO] - [08-12-2026 14:52:53] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: password
+[INFO] - [08-12-2026 14:52:53] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: login-button
+[INFO] - [08-12-2026 14:52:53] [main] [Utils.Actions.ElementActions] - Clicked on element: By.className: shopping_cart_link
+[INFO] - [08-12-2026 14:52:53] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: checkout
+[DEBUG] - [08-12-2026 14:52:53] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['checkout']['valid']['firstName']
+[DEBUG] - [08-12-2026 14:52:53] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['checkout']['valid']['lastName']
+[DEBUG] - [08-12-2026 14:52:53] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['checkout']['valid']['postalCode']
+[INFO] - [08-12-2026 14:52:54] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: first-name
+[INFO] - [08-12-2026 14:52:54] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: last-name
+[INFO] - [08-12-2026 14:52:54] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: postal-code
+[INFO] - [08-12-2026 14:52:54] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: continue
+[INFO] - [08-12-2026 14:52:54] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: finish
+[DEBUG] - [08-12-2026 14:52:58] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['username']
+[DEBUG] - [08-12-2026 14:52:58] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['password']
+[INFO] - [08-12-2026 14:52:58] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: user-name
+[INFO] - [08-12-2026 14:52:58] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: password
+[INFO] - [08-12-2026 14:52:58] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: login-button
+[INFO] - [08-12-2026 14:52:59] [main] [Utils.Actions.ElementActions] - Clicked on element: By.className: shopping_cart_link
+[INFO] - [08-12-2026 14:52:59] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: checkout
+[DEBUG] - [08-12-2026 14:52:59] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['checkout']['invalid']['firstName']
+[DEBUG] - [08-12-2026 14:52:59] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['checkout']['valid']['lastName']
+[DEBUG] - [08-12-2026 14:52:59] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['checkout']['valid']['postalCode']
+[INFO] - [08-12-2026 14:52:59] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: first-name
+[INFO] - [08-12-2026 14:52:59] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: last-name
+[INFO] - [08-12-2026 14:52:59] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: postal-code
+[INFO] - [08-12-2026 14:52:59] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: continue
+[DEBUG] - [08-12-2026 14:53:03] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['username']
+[DEBUG] - [08-12-2026 14:53:03] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['password']
+[INFO] - [08-12-2026 14:53:03] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: user-name
+[INFO] - [08-12-2026 14:53:04] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: password
+[INFO] - [08-12-2026 14:53:04] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: login-button
+[INFO] - [08-12-2026 14:53:04] [main] [Utils.Actions.ElementActions] - Clicked on element: By.className: shopping_cart_link
+[INFO] - [08-12-2026 14:53:04] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: checkout
+[DEBUG] - [08-12-2026 14:53:04] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['checkout']['valid']['firstName']
+[DEBUG] - [08-12-2026 14:53:04] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['checkout']['invalid']['lastName']
+[DEBUG] - [08-12-2026 14:53:04] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['checkout']['valid']['postalCode']
+[INFO] - [08-12-2026 14:53:05] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: first-name
+[INFO] - [08-12-2026 14:53:05] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: last-name
+[INFO] - [08-12-2026 14:53:05] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: postal-code
+[INFO] - [08-12-2026 14:53:05] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: continue
+[DEBUG] - [08-12-2026 14:53:08] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['username']
+[DEBUG] - [08-12-2026 14:53:08] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['password']
+[INFO] - [08-12-2026 14:53:09] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: user-name
+[INFO] - [08-12-2026 14:53:09] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: password
+[INFO] - [08-12-2026 14:53:09] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: login-button
+[INFO] - [08-12-2026 14:53:10] [main] [Utils.Actions.ElementActions] - Clicked on element: By.className: shopping_cart_link
+[INFO] - [08-12-2026 14:53:10] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: checkout
+[DEBUG] - [08-12-2026 14:53:10] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['checkout']['valid']['firstName']
+[DEBUG] - [08-12-2026 14:53:10] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['checkout']['valid']['lastName']
+[DEBUG] - [08-12-2026 14:53:10] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['checkout']['invalid']['emptyPostalCode']
+[INFO] - [08-12-2026 14:53:10] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: first-name
+[INFO] - [08-12-2026 14:53:10] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: last-name
+[INFO] - [08-12-2026 14:53:10] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: postal-code
+[INFO] - [08-12-2026 14:53:11] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: continue
+[DEBUG] - [08-12-2026 14:53:14] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['username']
+[DEBUG] - [08-12-2026 14:53:14] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['password']
+[INFO] - [08-12-2026 14:53:14] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: user-name
+[INFO] - [08-12-2026 14:53:15] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: password
+[INFO] - [08-12-2026 14:53:15] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: login-button
+[INFO] - [08-12-2026 14:53:16] [main] [Utils.Actions.ElementActions] - Clicked on element: By.className: shopping_cart_link
+[INFO] - [08-12-2026 14:53:16] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: checkout
+[DEBUG] - [08-12-2026 14:53:16] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['checkout']['valid']['firstName']
+[DEBUG] - [08-12-2026 14:53:16] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['checkout']['valid']['lastName']
+[DEBUG] - [08-12-2026 14:53:16] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['checkout']['valid']['postalCode']
+[INFO] - [08-12-2026 14:53:16] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: first-name
+[INFO] - [08-12-2026 14:53:16] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: last-name
+[INFO] - [08-12-2026 14:53:16] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: postal-code
+[INFO] - [08-12-2026 14:53:17] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: continue
+[INFO] - [08-12-2026 14:53:17] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: finish
+[INFO] - [08-12-2026 14:53:18] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: back-to-products
+[DEBUG] - [08-12-2026 14:53:20] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['username']
+[DEBUG] - [08-12-2026 14:53:20] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['password']
+[INFO] - [08-12-2026 14:53:20] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: user-name
+[INFO] - [08-12-2026 14:53:21] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: password
+[INFO] - [08-12-2026 14:53:21] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: login-button
+[INFO] - [08-12-2026 14:53:22] [main] [Utils.Actions.ElementActions] - Clicked on element: By.className: shopping_cart_link
+[INFO] - [08-12-2026 14:53:22] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: checkout
+[DEBUG] - [08-12-2026 14:53:22] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['checkout']['valid']['firstName']
+[DEBUG] - [08-12-2026 14:53:22] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['checkout']['valid']['lastName']
+[DEBUG] - [08-12-2026 14:53:22] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['checkout']['invalid']['emptyPostalCode']
+[INFO] - [08-12-2026 14:53:23] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: first-name
+[INFO] - [08-12-2026 14:53:23] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: last-name
+[INFO] - [08-12-2026 14:53:23] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: postal-code
+[INFO] - [08-12-2026 14:53:24] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: continue
+[DEBUG] - [08-12-2026 14:53:24] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['checkout']['invalid']['txtPostalCode']
+[INFO] - [08-12-2026 14:53:24] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: postal-code
+[DEBUG] - [08-12-2026 14:53:28] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['username']
+[DEBUG] - [08-12-2026 14:53:28] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['password']
+[INFO] - [08-12-2026 14:53:28] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: user-name
+[INFO] - [08-12-2026 14:53:28] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: password
+[INFO] - [08-12-2026 14:53:28] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: login-button
+[INFO] - [08-12-2026 14:53:30] [main] [Utils.Actions.ElementActions] - Clicked on element: By.className: shopping_cart_link
+[INFO] - [08-12-2026 14:53:30] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: checkout
+[DEBUG] - [08-12-2026 14:53:30] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['checkout']['valid']['firstName']
+[DEBUG] - [08-12-2026 14:53:30] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['checkout']['valid']['lastName']
+[DEBUG] - [08-12-2026 14:53:30] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['checkout']['invalid']['emptyPostalCode']
+[INFO] - [08-12-2026 14:53:30] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: first-name
+[INFO] - [08-12-2026 14:53:30] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: last-name
+[INFO] - [08-12-2026 14:53:31] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: postal-code
+[INFO] - [08-12-2026 14:53:31] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: continue
+[DEBUG] - [08-12-2026 14:53:31] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['checkout']['invalid']['txtPostalCode']
+[INFO] - [08-12-2026 14:53:31] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: postal-code
+[DEBUG] - [08-12-2026 14:53:35] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['username']
+[DEBUG] - [08-12-2026 14:53:35] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['password']
+[INFO] - [08-12-2026 14:53:36] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: user-name
+[INFO] - [08-12-2026 14:53:36] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: password
+[INFO] - [08-12-2026 14:53:36] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: login-button
+[INFO] - [08-12-2026 14:53:40] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: user-name
+[INFO] - [08-12-2026 14:53:41] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: password
+[INFO] - [08-12-2026 14:53:41] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: login-button
+[DEBUG] - [08-12-2026 14:53:45] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['invalid']['username']
+[DEBUG] - [08-12-2026 14:53:45] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['invalid']['password']
+[INFO] - [08-12-2026 14:53:45] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: user-name
+[INFO] - [08-12-2026 14:53:45] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: password
+[INFO] - [08-12-2026 14:53:46] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: login-button
+[INFO] - [08-12-2026 14:53:51] [main] [Tests.LoginTest] - Starting ValidLogin test
+[DEBUG] - [08-12-2026 14:53:51] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['username']
+[DEBUG] - [08-12-2026 14:53:51] [main] [com.jayway.jsonpath.internal.path.CompiledPath] - Evaluating path: $['login']['valid']['password']
+[INFO] - [08-12-2026 14:53:51] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: user-name
+[INFO] - [08-12-2026 14:53:51] [main] [Utils.Actions.ElementActions] - Typed in element: By.id: password
+[INFO] - [08-12-2026 14:53:51] [main] [Utils.Actions.ElementActions] - Clicked on element: By.id: login-button
