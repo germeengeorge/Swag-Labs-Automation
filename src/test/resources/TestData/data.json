@@ -1,0 +1,25 @@
+{
+  "login": {
+    "valid": {
+      "username": "standard_user",
+      "password": "secret_sauce"
+    },
+    "invalid": {
+      "username": "invalid_user",
+      "password": "invalid_password"
+    }
+  },
+  "checkout": {
+    "valid": {
+      "firstName": "John",
+      "lastName": "Doe",
+      "postalCode": "12345"
+    },
+    "invalid": {
+      "firstName": "",
+      "lastName": "",
+      "emptyPostalCode": "",
+      "txtPostalCode": "abc"
+    }
+  }
+}
