@@ -1,6 +1,12 @@
 package Drivers;
 
+import Utils.Actions.BrowserActions;
+import Utils.Actions.ElementActions;
+import Utils.Actions.FrameActions;
 import Utils.DataReader.PropertyReader;
+import Utils.WaitBot;
+import Validations.Assertion;
+import Validations.SoftAssertion;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ThreadGuard;
 
@@ -23,4 +29,22 @@ public class GUIDriver {
         threadLocal.get().quit();
         threadLocal.remove();
     }
+    public ElementActions Element() {
+        return new ElementActions(get());
+    }
+    public BrowserActions browser(){
+        return new BrowserActions(get());
+    }
+    public FrameActions frame(){
+        return new FrameActions(get());
+    }
+
+    public Assertion Assertion() {
+        return new Assertion(get(), Element(), new WaitBot(get()));
+    }
+    public SoftAssertion SoftAssertion() {
+        return new SoftAssertion(get(), Element(), new WaitBot(get()));
+    }
+
 }
+

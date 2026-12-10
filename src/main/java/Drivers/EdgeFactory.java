@@ -18,7 +18,7 @@ public class EdgeFactory extends AbstractDriver{
         options.addArguments("--start-maximized");
         options.setAcceptInsecureCerts(true);
         options.setPageLoadStrategy(PageLoadStrategy.EAGER);
-        if(PropertyReader.getProperty("ExecutionType").equalsIgnoreCase("LocalHeadless")){
+        if(PropertyReader.getProperty("executionType").equalsIgnoreCase("LocalHeadless")){
             options.addArguments("--headless");
         }
         return options;

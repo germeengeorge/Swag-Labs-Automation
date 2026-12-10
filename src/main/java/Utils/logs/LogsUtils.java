@@ -1,9 +1,12 @@
 package Utils.logs;
 
+import Utils.DataReader.PropertyReader;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 public class LogsUtils {
+    public static final String LOGS_PATH = PropertyReader.getProperty("user.dir") + "/test-outputs/logs";
+
     private static Logger logger(){
         return LogManager.getLogger(Thread.currentThread().getStackTrace()[3].getClassName());
     }

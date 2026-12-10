@@ -8,6 +8,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
 
 import java.io.File;
 import java.util.List;
@@ -70,11 +71,17 @@ public class ElementActions {
                 }
         );
     }
-    public WebElement findElement(By locator) {
-        return driver.findElement(locator);
+    public WebElement findElement(By locator)    {
+        return waitBot.fluentWait().until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
+
     public List<WebElement> findElements(By locator) {
-        return waitBot.fluentWait().until(ExpectedConditions.visibilityOfAllElementsLocatedBy(locator));
+        return driver.findElements(locator);
+    }
+    public List<WebElement> findVisibleElements(By locator) {
+        return waitBot.fluentWait().until(
+                ExpectedConditions.visibilityOfAllElementsLocatedBy(locator)
+        );
     }
 
 
@@ -103,4 +110,13 @@ public class ElementActions {
         );
     }
 
+    public void selectByVisibleText(By element, String s) {
+        new Select(findElement(element)).selectByVisibleText(s);
+    }
+    public void selectByValue(By element, String s) {
+        new Select(findElement(element)).selectByValue(s);
+    }
+    public void selectByIndex(By element, int i) {
+        new Select(findElement(element)).selectByIndex(i);
+    }
 }

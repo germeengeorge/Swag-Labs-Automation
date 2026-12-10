@@ -1,19 +1,17 @@
 package Pages;
 
-import Bots.ActionBots;
+import Drivers.GUIDriver;
+import Utils.Actions.ElementActions;
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
-import java.time.Duration;
 import java.util.List;
 
 public class CheckoutPage {
-    WebDriver driver;
-    private ActionBots actionBots;
+    public GUIDriver driver;
     private final By Checkoutbtn=By.id("checkout");
     private final By firstName=By.id("first-name");
     private final By lastName=By.id("last-name");
@@ -35,84 +33,92 @@ public class CheckoutPage {
     private final By RemoveBtns = By.xpath("//button[.='Remove']");
 
 
-    public CheckoutPage(WebDriver driver) {
+    public CheckoutPage(GUIDriver driver) {
         this.driver = driver;
-        actionBots=new ActionBots(driver);
     }
 
+    @Step("Fill checkout information with first name: {0}, last name: {1}, postal code: {2}")
     public CheckoutPage FillCheckoutInfo(String fName, String lName, String postal){
-       actionBots.type(firstName,fName);
-        actionBots.type(lastName,lName);
-        actionBots.type(postalCode,postal);
-        actionBots.click(continueBtn);
+       driver.Element().type(firstName,fName);
+        driver.Element().type(lastName,lName);
+        driver.Element().type(postalCode,postal);
+        driver.Element().click(continueBtn);
         return this;
     }
+    @Step("Enter text in postal code")
     public CheckoutPage enterTxtInPostalCode(String postal){
-        actionBots.type(postalCode,postal);
-        String actualValue = actionBots.findElement(postalCode).getAttribute("value");
-        Assert.assertTrue(actualValue.matches("\\d"));
+        driver.Element().type(postalCode,postal);
+        String actualValue = driver.Element().findElement(postalCode).getAttribute("value");
+        driver.Assertion().validateTrue(actualValue.matches("\\d+"));
         return this;
     }
 
+    @Step("Verify if error message is displayed")
     public void IsErrorMessageDisplayed(String error){
-        Assert.assertTrue(actionBots.findElement(errorMsg).getText().contains(error));
+        driver.Assertion().validatePageContainsText(error);
     }
 
+    @Step("Cancel checkout")
     public void CancelCheckout(){
-       actionBots.click(cancelBtn);
-        Assert.assertTrue(actionBots.findElement(Checkoutbtn).isDisplayed());
+       driver.Element().click(cancelBtn);
+        driver.Assertion().validateElementVisible(Checkoutbtn);
     }
 
 
+    @Step("Verify prices before and after tax")
     public CheckoutPage VerifyPrices(){
         double sum=0;
-        for (int i=0; i<driver.findElements(prices).size(); i++){
-            String priceText = driver.findElements(prices).get(i).getText().replace("$", "");
+        for (int i=0; i<driver.Element().findVisibleElements(prices).size(); i++){
+            String priceText = driver.Element().findVisibleElements(prices).get(i).getText().replace("$", "");
             sum += Double.parseDouble(priceText);
         }
-        String priceBeforeTaxText = driver.findElement(priceBeforeTax).getText().replace("Item total: $", "");
+        String priceBeforeTaxText = driver.Element().findElement(priceBeforeTax).getText().replace("Item total: $", "");
         double priceBeforeTaxValue = Double.parseDouble(priceBeforeTaxText);
-        Assert.assertEquals(sum, priceBeforeTaxValue);
+        driver.Assertion().validateEquals(sum, priceBeforeTaxValue);
 
-        String taxText = driver.findElement(tax).getText().replace("Tax: $", "");
+        String taxText = driver.Element().findElement(tax).getText().replace("Tax: $", "");
         double taxValue = Double.parseDouble(taxText);
 
-        String priceAfterTaxText = driver.findElement(priceAfterTax).getText().replace("Total: $", "");
+        String priceAfterTaxText = driver.Element().findElement(priceAfterTax).getText().replace("Total: $", "");
         double priceAfterTaxValue = Double.parseDouble(priceAfterTaxText);
         double expectedPriceAfterTax = sum + taxValue;
-        Assert.assertEquals(priceAfterTaxValue, expectedPriceAfterTax);
+        driver.Assertion().validateEquals(priceAfterTaxValue, expectedPriceAfterTax);
             return this;
     }
 
+    @Step("Finish checkout")
     public CheckoutPage FinishCheckout(){
-        actionBots.click(finishBtn);
+        driver.Element().click(finishBtn);
 //        new WebDriverWait(driver, Duration.ofSeconds(10))
 //                .until(ExpectedConditions.visibilityOfElementLocated(imgOrderConfirmed));
-        Assert.assertTrue(actionBots.findElement(imgOrderConfirmed).isDisplayed());
-        Assert.assertTrue(actionBots.findElement(txtOrderConfirmed).getText().contains("Your order has been dispatched"));
+        driver.Assertion().validateElementVisible(imgOrderConfirmed);
+        driver.Assertion().validatePageContainsText("Your order has been dispatched");
         return this;
     }
 
+    @Step("Go back to home page")
     public void BackToHome(){
-        actionBots.click(BackHomeBtn);
-        Assert.assertTrue(driver.findElement(cartIcon).isDisplayed());
-        Assert.assertTrue(driver.findElements(cartBadge).isEmpty());
+        driver.Element().click(BackHomeBtn);
+        driver.Assertion().validateElementVisible(cartIcon);
+        driver.Assertion().Empty(cartBadge);
     }
 
+    @Step("Compare product count")
     public CheckoutPage compareProductCount(){
-      int productsNumber=driver.findElements(products).size();
-      String countOnBadge=actionBots.getText(cartBadge);
+      int productsNumber=driver.Element().findVisibleElements(products).size();
+      String countOnBadge= driver.Element().getText(cartBadge);
       int badgeNum=Integer.parseInt(countOnBadge);
-        Assert.assertEquals(productsNumber,badgeNum);
+        driver.Assertion().validateEquals(productsNumber, badgeNum);
         return this;
     }
 
+    @Step("Remove all products from cart")
     public CheckoutPage RemoveAllProducts() {
-        List<WebElement> removeButtons = driver.findElements(RemoveBtns);
+        List<WebElement> removeButtons = driver.Element().findVisibleElements(RemoveBtns);
         for (WebElement btn : removeButtons) {
             btn.click();
         }
-        Assert.assertTrue(driver.findElements(cartBadge).isEmpty());
+        driver.Assertion().Empty(cartBadge);
         return this;
     }
 

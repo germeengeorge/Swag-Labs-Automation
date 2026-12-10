@@ -1,13 +1,18 @@
 package Pages;
 
-import Bots.ActionBots;
+import Drivers.GUIDriver;
+import Utils.Actions.ElementActions;
+import Utils.DataReader.PropertyReader;
+import io.qameta.allure.Param;
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 
 public class LoginPage {
-    WebDriver driver;
-    private ActionBots actionBots;
+//    WebDriver driver;
+    private final GUIDriver driver;
+    //private ElementActions elementActions;
     private final By username=By.id("user-name");
     private final By password=By.id("password");
     private final By loginBtn=By.id("login-button");
@@ -16,24 +21,28 @@ public class LoginPage {
 
 
 
-    public LoginPage(WebDriver driver) {
+    public LoginPage(GUIDriver driver) {
         this.driver = driver;
-        actionBots = new ActionBots(driver);
     }
 
+    @Step("Login with test data for user: {0}")
     public LoginPage Login(String userName, String pass) {
-        actionBots.type(username, userName);
-        actionBots.type(password, pass);
-        actionBots.click(loginBtn);
+        driver.browser().navigateTo(PropertyReader.getProperty("baseUrl"));
+        driver.Element().type(username, userName);
+        driver.Element().type(password, pass);
+        driver.Element().click(loginBtn);
         return this;
     }
 
+    @Step("Verify if login was successful")
     public HomePage IsLoginSuccessful(){
-        Assert.assertTrue(actionBots.findElement(cartIcon).isDisplayed());
+        //Assert.assertTrue(driver.Element().findElement(cartIcon).isDisplayed());
+        driver.Assertion().validateElementVisible(cartIcon);
         return new HomePage(driver);
     }
 
+    @Step("Verify error message is displayed")
     public void IsErrorMessageDisplayed(String errormsg){
-         Assert.assertTrue(actionBots.findElement(errorMsg).getText().contains(errormsg));
+        driver.Assertion().validatePageContainsText(errormsg);
     }
 }

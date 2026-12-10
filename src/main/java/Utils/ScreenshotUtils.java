@@ -1,5 +1,6 @@
 package Utils;
 
+import Utils.Reports.AllureAttachment;
 import Utils.logs.LogsUtils;
 import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.By;
@@ -11,12 +12,13 @@ import java.io.File;
 
 
 public class ScreenshotUtils {
-    private static String Screenshot_path = "TestOutput/screenshots/";
+    public static String Screenshot_path = "test-output/screenshots/";
     public static void takeScreenshot(WebDriver driver, String screenshotName) {
         try {
             File srcFile = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
             File destFile = new File(Screenshot_path + screenshotName+'-'+TimeUtils.getTimeStamp() + ".png");
             FileUtils.copyFile(srcFile, destFile);
+            AllureAttachment.attachScreenshot(screenshotName, destFile.getAbsolutePath());
             LogsUtils.info("Screenshot taken");
         } catch (Exception e) {
             LogsUtils.error("Failed to take screenshot: " , e.getMessage());

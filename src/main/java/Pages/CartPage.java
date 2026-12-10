@@ -1,13 +1,15 @@
 package Pages;
 
-import Bots.ActionBots;
+import Drivers.GUIDriver;
+import Utils.Actions.ElementActions;
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 
 public class CartPage {
-    WebDriver driver;
-    private ActionBots actionBots;
+    private final GUIDriver driver;
+
     private final By Checkoutbtn=By.id("checkout");
     private final By ContinueShoppingBtn=By.id("continue-shopping");
     private final By cartIcon=By.className("shopping_cart_link");
@@ -19,9 +21,8 @@ public class CartPage {
 
 
 
-    public CartPage(WebDriver driver) {
+    public CartPage(GUIDriver driver) {
         this.driver = driver;
-        actionBots= new ActionBots(driver);
     }
 
 //    public CartPage OpenCart(){
@@ -29,54 +30,63 @@ public class CartPage {
 //        return this;
 //    }
     public CheckoutPage GoToCheckout(){
-        actionBots.click(Checkoutbtn);
+       driver.Element().click(Checkoutbtn);
         return new CheckoutPage(driver);
     }
 
+    @Step("Verify if cart page is opened")
     public void IsCartPageOpened(){
-        Assert.assertTrue(actionBots.findElement(Checkoutbtn).isDisplayed());
+        driver.Assertion().validateElementVisible(Checkoutbtn);
         //Assert.assertTrue(driver.findElement(ContinueShoppingBtn).isDisplayed());
     }
 
+    @Step("Verify if product numbers match badge")
     public void ProductsNumbersMatchBadge(){
-        int badgeNumber = Integer.parseInt(actionBots.getText(cartBadge));
-        int productsNumber = actionBots.findElements(products).size();
-        Assert.assertEquals(badgeNumber, productsNumber);
+        int badgeNumber = Integer.parseInt(driver.Element().getText(cartBadge));
+        int productsNumber = driver.Element().findVisibleElements(products).size();
+        driver.Assertion().validateEquals(badgeNumber, productsNumber);
     }
 
+    @Step("Continue shopping")
     public void ContinueShopping(){
-        actionBots.click(ContinueShoppingBtn);
-        Assert.assertTrue(actionBots.findElement(filterIcon).isDisplayed());
+        driver.Element().click(ContinueShoppingBtn);
+        driver.Assertion().validateElementVisible(filterIcon);
     }
 
+    @Step("Verify if checkout button exists")
      public void CheckoutBtnExist(){
-        actionBots.click(Checkoutbtn);
-        Assert.assertTrue(actionBots.findElement(checkoutInfo).isDisplayed());
+        driver.Element().click(Checkoutbtn);
+        driver.Assertion().validateElementVisible(checkoutInfo);
      }
 
+     @Step("Remove product from cart")
     public void RemoveFromCart() {
-        int productsNumberBefore = driver.findElements(products).size();
-        actionBots.click(RemoveBtns);
-        int productsNumberAfter = driver.findElements(products).size();
-        Assert.assertEquals(productsNumberAfter, productsNumberBefore - 1);
+        int productsNumberBefore = driver.Element().findElements(products).size();
+        driver.Element().click(RemoveBtns);
+        int productsNumberAfter = driver.Element().findElements(products).size();
+        driver.Assertion().validateEquals(productsNumberAfter, productsNumberBefore - 1);
         if (productsNumberAfter == 0) {
-            Assert.assertTrue(driver.findElements(cartBadge).isEmpty());
+            driver.Assertion().Empty(cartBadge);
         } else {
-            int badgeNumber = Integer.parseInt(actionBots.getText(cartBadge));
-            Assert.assertEquals(badgeNumber, productsNumberAfter);
+            int badgeNumber = Integer.parseInt(driver.Element().getText(cartBadge));
+            driver.Assertion().validateEquals(badgeNumber, productsNumberAfter);
         }
+//        driver.SoftAssertion().assertAll();
+
     }
 
+    @Step("Verify checkout button is disabled when cart is empty")
     public void CheckoutBtnWhenCartIsEmpty(){
-        Assert.assertFalse(actionBots.findElement(Checkoutbtn).isEnabled());
+        driver.Assertion().validateFalse(driver.Element().findElement(Checkoutbtn).isEnabled());
     }
 
+    @Step("Verify products exist in cart")
     public void ProductsAreVisible(){
-        int productsNumber = driver.findElements(products).size();
-        actionBots.click(ContinueShoppingBtn);
-       actionBots.click(cartIcon);
-        int productsNumberAfter = driver.findElements(products).size();
-        Assert.assertEquals(productsNumberAfter, productsNumber);
+        int productsNumber = driver.Element().findVisibleElements(products).size();
+        driver.Element().click(ContinueShoppingBtn);
+       driver.Element().click(cartIcon);
+        int productsNumberAfter = driver.Element().findVisibleElements(products).size();
+        driver.Assertion().validateEquals(productsNumberAfter, productsNumber);
     }
 
 

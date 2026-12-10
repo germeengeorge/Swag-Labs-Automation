@@ -1,3 +1,5 @@
+
+
 package Utils.DataReader;
 
 import Utils.logs.LogsUtils;
@@ -8,33 +10,54 @@ import java.util.Collection;
 import java.util.Properties;
 
 public class PropertyReader {
+
+    private static final Properties properties = loadProperties();
+
     public static Properties loadProperties() {
+        Properties properties = new Properties();
+
         try {
-            Properties properties = new Properties();
-            Collection<File> propertiesFiles;
-            propertiesFiles = FileUtils.listFiles(new File("src/main/resources"), new String[]{"properties"}, true);
-            propertiesFiles.forEach(file -> {
-                try {
-                    properties.load(FileUtils.openInputStream(file));
+            Collection<File> propertiesFiles =
+                    FileUtils.listFiles(
+                            new File("src/main/resources"),
+                            new String[]{"properties"},
+                            true
+                    );
+
+            for (File file : propertiesFiles) {
+                try (var input = FileUtils.openInputStream(file)) {
+                    properties.load(input);
                 } catch (Exception e) {
-                    System.out.println("Error loading properties file");
+                    LogsUtils.error(
+                            "Error loading properties file: ",
+                            e.getMessage()
+                    );
                 }
-                properties.putAll(System.getProperties());
-                System.getProperties().putAll(properties);
-            });
+            }
+
+            // Make JVM System Properties available as fallback
+            properties.putAll(System.getProperties());
+
             return properties;
+
         } catch (Exception e) {
-            LogsUtils.error("Error loading properties file: " , e.getMessage());
-            return null;
+            LogsUtils.error(
+                    "Error loading properties files: ",
+                    e.getMessage()
+            );
+            throw new IllegalStateException(
+                    "Unable to load properties files", e
+            );
         }
     }
 
     public static String getProperty(String key) {
-        try {
-            return System.getProperty(key);
-        } catch (Exception e) {
-            LogsUtils.error("Error getting property: " , e.getMessage());
-            return "";
+        String value = properties.getProperty(key);
+
+        if (value == null) {
+            throw new IllegalArgumentException("Property not found: " + key);
         }
-    }
-}
+        return value
+                .replace("${user.dir}", System.getProperty("user.dir"))
+                .replace("${user.home}", System.getProperty("user.home"));
+    }}

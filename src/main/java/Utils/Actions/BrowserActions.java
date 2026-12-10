@@ -27,4 +27,7 @@ public class BrowserActions {
     public void closeWindow() {
         driver.close();
     }
+    public void navigateBack() {
+        driver.navigate().back();
+    }
 }

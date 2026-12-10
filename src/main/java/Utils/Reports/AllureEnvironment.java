@@ -17,7 +17,7 @@ public class AllureEnvironment {
                         .put("Java version:", getProperty("java.runtime.version"))
                         .put("Browser", getProperty("browserType"))
                         .put("Execution Type", getProperty("executionType"))
-                        .put("URL", getProperty("baseUrlWeb"))
+                        .put("URL", getProperty("baseUrl"))
                         .build(), PropertyReader.getProperty("allure.results.directory") + File.separator
         );
         LogsUtils.info("Allure environment variables set.");
