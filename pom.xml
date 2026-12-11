@@ -14,7 +14,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <allure.version>2.35.3</allure.version>
-        <aspectj.version>1.9.25</aspectj.version>
+        <aspectj.version>1.9.27</aspectj.version>
     </properties>
 
     <build>
